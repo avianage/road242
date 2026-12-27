@@ -57,6 +57,7 @@ One line each, newest last. The target formulas have their own section below.
 - 2026-12-28: Removing an import sets the session back to not done only if the import finished it and nothing else is logged.
 - 2026-12-28: Nothing that can start an AI call may import the training log or import code. A test checks this, and another compares every AI request with and without an import.
 - 2026-12-28: My sex, birth date and starting weight come from `.env`, so they stay out of the repo. The app stops at start if one is missing.
+- 2026-12-28: Pushing to main deploys automatically: GitHub Actions builds the image and pushes it to GHCR, and vm03's ghcr-deploy pulls it. The volume `/data` holds the SQLite database.
 
 ## How daily targets are worked out
 
