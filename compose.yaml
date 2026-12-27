@@ -1,0 +1,26 @@
+name: road242
+
+services:
+  road242:
+    build: .
+    image: road242
+    init: true
+    restart: unless-stopped
+    ports:
+      # Only this machine by default. Set ROAD242_BIND=0.0.0.0 if the reverse proxy runs elsewhere.
+      - "${ROAD242_BIND:-127.0.0.1}:${ROAD242_PORT:-3242}:3000"
+    environment:
+      AUTH_USERNAME: ${AUTH_USERNAME:-}
+      AUTH_PASSWORD_HASH: ${AUTH_PASSWORD_HASH:-}
+      OWNER_SEX: ${OWNER_SEX:-}
+      OWNER_BIRTH_DATE: ${OWNER_BIRTH_DATE:-}
+      OWNER_WEIGHT_KG: ${OWNER_WEIGHT_KG:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      TZ: UTC
+    volumes:
+      - data:/data
+
+volumes:
+  data:
