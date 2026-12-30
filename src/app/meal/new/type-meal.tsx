@@ -1,14 +1,38 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Submit } from "../../../components/form.tsx";
+import { addDays, formatDate } from "../../../lib/dates.ts";
 import { EMPTY_FORM } from "../../../lib/forms.ts";
 import { typeMeal } from "../../../server/meal-actions.ts";
 
-export function TypeMeal() {
+export function TypeMeal(props: { today: string; defaultDay: string }) {
+  const { today, defaultDay } = props;
   const [state, action] = useActionState(typeMeal, EMPTY_FORM);
+  const [date, setDate] = useState(defaultDay);
   return (
     <form action={action} className="stack">
+      <input type="hidden" name="date" value={date} />
+      <fieldset className="day-picker">
+        <legend>Day</legend>
+        {[
+          { day: addDays(today, -1), label: "Yesterday" },
+          { day: today, label: "Today" },
+        ].map(({ day, label }) => (
+          <button key={day} type="button" aria-pressed={date === day} onClick={() => setDate(day)}>
+            {label}
+            <small>{formatDate(day)}</small>
+          </button>
+        ))}
+        <input
+          type="date"
+          aria-label="Another day"
+          value={date}
+          min={addDays(today, -30)}
+          max={today}
+          onChange={(event) => event.target.value && setDate(event.target.value)}
+        />
+      </fieldset>
       <div className="field">
         <label htmlFor="text">What did you eat?</label>
         <div className="input">

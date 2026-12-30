@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MealEditor } from "../../../components/meal-editor.tsx";
 import { Shell } from "../../../components/shell.tsx";
-import { mealDayInIndia } from "../../../lib/today.ts";
+import { mealDayInIndia, todayInIndia } from "../../../lib/today.ts";
 import { requireUser } from "../../../server/auth.ts";
 import { getDb } from "../../../server/db.ts";
 import { editorData } from "../../../server/editor-data.ts";
@@ -20,7 +20,7 @@ export default async function NewMealPage(props: PageProps<"/meal/new">) {
     return (
       <Shell>
         <h1>Type a meal</h1>
-        <TypeMeal />
+        <TypeMeal today={todayInIndia()} defaultDay={mealDayInIndia()} />
       </Shell>
     );
   }

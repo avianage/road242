@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { addDays, isDateKey } from "../lib/dates.ts";
 import { formValues, type FormState } from "../lib/forms.ts";
 import { parseMeal } from "../lib/meals/form.ts";
 import { readTypedMeal } from "../lib/meals/typed.ts";
@@ -21,10 +22,15 @@ export async function typeMeal(_: FormState, form: FormData): Promise<FormState>
     return { errors: { text: message }, values: { text: note }, saved: false };
   }
   const db = getDb();
+  const today = todayInIndia();
+  const asked = String(form.get("date") ?? "");
+  // A chosen day must be real, not in the future, and within the window the editor shows.
+  const date =
+    isDateKey(asked) && asked <= today && asked >= addDays(today, -30) ? asked : mealDayInIndia();
   const read = readTypedMeal(note, getFoods(db, userId));
   const isKnown = read.length > 0 && read.every((one) => one.isCertain);
   const items = isKnown ? read.map((one) => one.item) : [];
-  const id = createDraft(db, userId, { date: mealDayInIndia(), note, photo: null, items });
+  const id = createDraft(db, userId, { date, note, photo: null, items });
   redirect(`/meal/${id}`);
 }
 
